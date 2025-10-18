@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beni's Awesome Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <h1>Beni's Website</h1>
+            </div>
+            <div class="login-form">
+                <h2 id="login-title">Anmelden</h2>
+                <form id="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Benutzername" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Passwort" required>
+                    </div>
+                    <div class="input-group" id="confirm-password-group" style="display: none;">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm-password" placeholder="Passwort bestätigen">
+                    </div>
+                    <button type="submit" id="auth-button">Anmelden</button>
+                </form>
+                <div class="auth-switch">
+                    <p id="switch-text">Noch kein Konto? <a href="#" id="switch-mode">Registrieren</a></p>
+                </div>
+                <div class="social-login">
+                    <button class="social-btn google-btn">
+                        <i class="fab fa-google"></i>
+                        Mit Google anmelden
+                    </button>
+                    <button class="social-btn facebook-btn">
+                        <i class="fab fa-facebook-f"></i>
+                        Mit Facebook anmelden
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website -->
+    <div id="main-website" class="main-container" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>Beni's Website</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="#games" class="nav-link" data-section="games">
+                        <i class="fas fa-gamepad"></i> Spiele
+                    </a>
+                    <a href="#calendar" class="nav-link" data-section="calendar">
+                        <i class="fas fa-calendar"></i> Kalender
+                    </a>
+                    <a href="#chat" class="nav-link" data-section="chat">
+                        <i class="fas fa-comments"></i> Chat
+                    </a>
+                    <a href="#ai-assistant" class="nav-link" data-section="ai-assistant">
+                        <i class="fas fa-robot"></i> AI Assistent
+                    </a>
+                    <a href="#mail" class="nav-link" data-section="mail">
+                        <i class="fas fa-envelope"></i> Mail
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <span id="welcome-user">Willkommen, <span id="current-user"></span>!</span>
+                    <button id="logout-btn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Abmelden
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-grid">
+                    <div class="widget weather-widget">
+                        <h3><i class="fas fa-cloud-sun"></i> Wetter</h3>
+                        <div class="weather-info">
+                            <div class="temperature">22°C</div>
+                            <div class="weather-desc">Sonnig</div>
+                            <div class="location">München</div>
+                        </div>
+                    </div>
+                    <div class="widget clock-widget">
+                        <h3><i class="fas fa-clock"></i> Uhrzeit</h3>
+                        <div class="clock">
+                            <div id="current-time"></div>
+                            <div id="current-date"></div>
+                        </div>
+                    </div>
+                    <div class="widget stats-widget">
+                        <h3><i class="fas fa-chart-bar"></i> Statistiken</h3>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Besuche heute:</span>
+                                <span class="stat-value">127</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Gespielte Spiele:</span>
+                                <span class="stat-value">15</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="widget quick-links-widget">
+                        <h3><i class="fas fa-link"></i> Schnellzugriff</h3>
+                        <div class="quick-links">
+                            <a href="#games" class="quick-link" data-section="games">
+                                <i class="fas fa-gamepad"></i> Spiele starten
+                            </a>
+                            <a href="#calendar" class="quick-link" data-section="calendar">
+                                <i class="fas fa-calendar-plus"></i> Termin erstellen
+                            </a>
+                            <a href="#chat" class="quick-link" data-section="chat">
+                                <i class="fas fa-comments"></i> Chat öffnen
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Section -->
+            <section id="games" class="section">
+                <h2 class="section-title">🎮 Spiele</h2>
+                <div class="games-grid">
+                    <div class="game-card" data-game="snake">
+                        <div class="game-icon">🐍</div>
+                        <h3>Snake</h3>
+                        <p>Klassisches Snake-Spiel</p>
+                        <button class="play-btn">Spielen</button>
+                    </div>
+                    <div class="game-card" data-game="memory">
+                        <div class="game-icon">🧠</div>
+                        <h3>Memory</h3>
+                        <p>Gedächtnisspiel</p>
+                        <button class="play-btn">Spielen</button>
+                    </div>
+                    <div class="game-card" data-game="tictactoe">
+                        <div class="game-icon">❌</div>
+                        <h3>Tic Tac Toe</h3>
+                        <p>Drei in einer Reihe</p>
+                        <button class="play-btn">Spielen</button>
+                    </div>
+                    <div class="game-card" data-game="puzzle">
+                        <div class="game-icon">🧩</div>
+                        <h3>Puzzle</h3>
+                        <p>Schiebepuzzle</p>
+                        <button class="play-btn">Spielen</button>
+                    </div>
+                </div>
+
+                <!-- Game Container -->
+                <div id="game-container" class="game-container" style="display: none;">
+                    <div class="game-header">
+                        <h3 id="game-title"></h3>
+                        <button id="close-game" class="close-btn">✕</button>
+                    </div>
+                    <div id="game-content"></div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section id="calendar" class="section">
+                <h2 class="section-title">📅 Kalender</h2>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prev-month" class="calendar-nav">‹</button>
+                        <h3 id="current-month"></h3>
+                        <button id="next-month" class="calendar-nav">›</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-day-header">Mo</div>
+                        <div class="calendar-day-header">Di</div>
+                        <div class="calendar-day-header">Mi</div>
+                        <div class="calendar-day-header">Do</div>
+                        <div class="calendar-day-header">Fr</div>
+                        <div class="calendar-day-header">Sa</div>
+                        <div class="calendar-day-header">So</div>
+                    </div>
+                    <div class="calendar-events">
+                        <h4>Termine heute:</h4>
+                        <div id="today-events"></div>
+                        <button id="add-event" class="add-event-btn">+ Termin hinzufügen</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat" class="section">
+                <h2 class="section-title">💬 Chat</h2>
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <h3>Chats</h3>
+                        <div class="chat-list">
+                            <div class="chat-item active" data-chat="general">
+                                <div class="chat-avatar">🌟</div>
+                                <div class="chat-info">
+                                    <div class="chat-name">Allgemein</div>
+                                    <div class="chat-preview">Willkommen im Chat!</div>
+                                </div>
+                            </div>
+                            <div class="chat-item" data-chat="gaming">
+                                <div class="chat-avatar">🎮</div>
+                                <div class="chat-info">
+                                    <div class="chat-name">Gaming</div>
+                                    <div class="chat-preview">Lust auf ein Spiel?</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-main">
+                        <div class="chat-header">
+                            <h3 id="current-chat-name">Allgemein</h3>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message system-message">
+                                <div class="message-content">Willkommen im Chat! 🎉</div>
+                                <div class="message-time">Jetzt</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Nachricht eingeben...">
+                            <button id="send-message">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Assistant Section -->
+            <section id="ai-assistant" class="section">
+                <h2 class="section-title">🤖 AI Assistent</h2>
+                <div class="ai-container">
+                    <div class="ai-chat">
+                        <div class="ai-messages" id="ai-messages">
+                            <div class="ai-message assistant">
+                                <div class="ai-avatar">🤖</div>
+                                <div class="ai-content">
+                                    Hallo! Ich bin dein AI-Assistent. Wie kann ich dir helfen?
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ai-input">
+                            <input type="text" id="ai-input" placeholder="Frage deinen AI-Assistenten...">
+                            <button id="ai-send">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ai-features">
+                        <h3>Schnelle Aktionen:</h3>
+                        <div class="ai-quick-actions">
+                            <button class="ai-action" data-action="weather">Wetter abfragen</button>
+                            <button class="ai-action" data-action="time">Aktuelle Zeit</button>
+                            <button class="ai-action" data-action="joke">Witz erzählen</button>
+                            <button class="ai-action" data-action="fact">Interessanter Fakt</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mail Section -->
+            <section id="mail" class="section">
+                <h2 class="section-title">📧 Mail</h2>
+                <div class="mail-container">
+                    <div class="mail-sidebar">
+                        <button id="compose-mail" class="compose-btn">
+                            <i class="fas fa-edit"></i> Neue Mail
+                        </button>
+                        <div class="mail-folders">
+                            <div class="mail-folder active" data-folder="inbox">
+                                <i class="fas fa-inbox"></i> Posteingang (3)
+                            </div>
+                            <div class="mail-folder" data-folder="sent">
+                                <i class="fas fa-paper-plane"></i> Gesendet
+                            </div>
+                            <div class="mail-folder" data-folder="drafts">
+                                <i class="fas fa-edit"></i> Entwürfe
+                            </div>
+                            <div class="mail-folder" data-folder="trash">
+                                <i class="fas fa-trash"></i> Papierkorb
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mail-content">
+                        <div class="mail-list" id="mail-list">
+                            <div class="mail-item unread">
+                                <div class="mail-sender">System</div>
+                                <div class="mail-subject">Willkommen bei Beni's Website!</div>
+                                <div class="mail-preview">Vielen Dank für deine Registrierung...</div>
+                                <div class="mail-time">10:30</div>
+                            </div>
+                            <div class="mail-item">
+                                <div class="mail-sender">Newsletter</div>
+                                <div class="mail-subject">Neue Features verfügbar</div>
+                                <div class="mail-preview">Entdecke die neuesten Updates...</div>
+                                <div class="mail-time">09:15</div>
+                            </div>
+                            <div class="mail-item">
+                                <div class="mail-sender">Support</div>
+                                <div class="mail-subject">Tipps für bessere Nutzung</div>
+                                <div class="mail-preview">Hier sind einige hilfreiche Tipps...</div>
+                                <div class="mail-time">Gestern</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Neuer Termin</h3>
+                <button class="close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="event-title" placeholder="Titel">
+                <input type="date" id="event-date">
+                <input type="time" id="event-time">
+                <textarea id="event-description" placeholder="Beschreibung"></textarea>
+                <button id="save-event">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="compose-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Neue Mail</h3>
+                <button class="close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="email" id="mail-to" placeholder="An:">
+                <input type="text" id="mail-subject" placeholder="Betreff:">
+                <textarea id="mail-body" placeholder="Nachricht..."></textarea>
+                <button id="send-mail">Senden</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
